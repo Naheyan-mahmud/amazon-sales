@@ -1,0 +1,1561 @@
+In [1]: import numpy as n
+
+In [2]: import pandas as z
+
+In [3]: import matplotlib.pyplot as m
+
+In [4]: df=z.read_csv("G:\\amazon_sales_dataset.csv")
+
+In [5]: df.head()
+Out[5]:
+   order_id  order_date  product_id product_category  ...  rating  review_count  discounted_price total_revenue
+0         1  2022-04-13        2637            Books  ...     3.5           443            115.88        463.52
+1         2  2023-03-12        2300          Fashion  ...     3.7           475            242.08       1210.40
+2         3  2022-09-28        3670           Sports  ...     4.4           183            396.64        793.28
+3         4  2022-04-17        2522            Books  ...     5.0           212            316.16       1264.64
+4         5  2022-03-13        1717           Beauty  ...     4.6           308            201.68        806.72
+
+[5 rows x 13 columns]
+
+In [6]: df.shape
+Out[6]: (50000, 13)
+
+In [7]: df.columns
+Out[7]:
+Index(['order_id', 'order_date', 'product_id', 'product_category', 'price',
+       'discount_percent', 'quantity_sold', 'customer_region',
+       'payment_method', 'rating', 'review_count', 'discounted_price',
+       'total_revenue'],
+      dtype='object')
+
+In [8]: sum(df['order_id'].isnull())
+Out[8]: 0
+
+In [9]: sum(df['order_date'].isnull())
+Out[9]: 0
+
+In [10]: sum(df['product_id'].isnull())
+Out[10]: 0
+
+In [11]: sum(df['product_category'].isnull())
+Out[11]: 0
+
+In [12]: sum(df['price'].isnull())
+Out[12]: 0
+
+In [13]: sum(df['discount_percent'].isnull())
+Out[13]: 0
+
+In [14]: sum(df['quantity_sold'].isnull())
+Out[14]: 0
+
+In [15]: sum(df['customer_region'].isnull())
+Out[15]: 0
+
+In [16]: sum(df['payment_method'].isnull())
+Out[16]: 0
+
+In [17]: sum(df['rating'].isnull())
+Out[17]: 0
+
+In [18]: sum(df['review_count'].isnull())
+Out[18]: 0
+
+In [19]: sum(df['discounted_price'].isnull())
+Out[19]: 0
+
+In [20]: sum(df['total_revenue'].isnull())
+Out[20]: 0
+
+In [21]: df['order_id'].value_counts()
+Out[21]:
+1        1
+33351    1
+33329    1
+33330    1
+33331    1
+        ..
+16669    1
+16670    1
+16671    1
+16672    1
+50000    1
+Name: order_id, Length: 50000, dtype: int64
+
+In [22]: df['order_date'].value_counts()
+Out[22]:
+2023-10-19    93
+2022-04-16    89
+2022-12-09    88
+2022-10-20    88
+2023-03-14    87
+              ..
+2022-04-01    51
+2023-07-06    51
+2023-02-22    50
+2022-01-15    50
+2023-04-15    48
+Name: order_date, Length: 730, dtype: int64
+
+In [23]: df['product_id'].value_counts()
+Out[23]:
+4256    27
+4204    26
+1580    26
+1386    25
+4796    25
+        ..
+4521     3
+2213     3
+3054     3
+4033     3
+3694     3
+Name: product_id, Length: 4000, dtype: int64
+
+In [24]: df['price'].value_counts()
+Out[24]:
+267.42    7
+371.21    7
+400.69    7
+386.54    7
+422.83    7
+         ..
+225.46    1
+457.96    1
+493.33    1
+122.36    1
+307.54    1
+Name: price, Length: 31465, dtype: int64
+
+In [25]: df['discount_percent'].value_counts()
+Out[25]:
+5     8495
+20    8344
+30    8334
+15    8310
+10    8301
+0     8216
+Name: discount_percent, dtype: int64
+
+In [26]: df['quantity_sold'].value_counts()
+Out[26]:
+1    10060
+3    10026
+5    10004
+4     9996
+2     9914
+Name: quantity_sold, dtype: int64
+
+In [27]: df['customer_region'].value_counts()
+Out[27]:
+Asia             12526
+North America    12517
+Middle East      12505
+Europe           12452
+Name: customer_region, dtype: int64
+
+In [28]: df['payment_method'].value_counts()
+Out[28]:
+Wallet              10106
+UPI                 10078
+Debit Card           9981
+Cash on Delivery     9927
+Credit Card          9908
+Name: payment_method, dtype: int64
+
+In [29]: df['rating'].value_counts()
+Out[29]:
+1.9    1332
+4.2    1328
+3.5    1316
+1.5    1303
+2.2    1294
+2.8    1292
+1.6    1289
+3.7    1280
+3.9    1278
+4.5    1273
+2.0    1260
+1.2    1260
+3.3    1260
+1.7    1256
+4.3    1255
+2.1    1254
+2.9    1253
+1.8    1250
+4.0    1248
+4.8    1246
+3.6    1244
+2.7    1244
+1.4    1244
+4.1    1241
+4.7    1239
+2.3    1233
+3.2    1231
+3.8    1230
+1.3    1228
+2.5    1227
+2.4    1226
+2.6    1223
+3.4    1220
+4.9    1216
+1.1    1213
+3.1    1209
+4.6    1205
+4.4    1202
+3.0    1170
+5.0     619
+1.0     609
+Name: rating, dtype: int64
+
+In [30]: df['review_count'].value_counts()
+Out[30]:
+372    137
+269    130
+232    128
+35     127
+425    125
+      ...
+477     77
+242     77
+225     74
+67      74
+413     73
+Name: review_count, Length: 500, dtype: int64
+
+In [31]: df['discounted_price'].value_counts()
+Out[31]:
+62.33     8
+282.02    7
+82.99     7
+110.61    7
+59.90     7
+         ..
+47.34     1
+417.12    1
+212.84    1
+306.34    1
+292.16    1
+Name: discounted_price, Length: 30356, dtype: int64
+
+In [32]: df['total_revenue'].value_counts()
+Out[32]:
+684.24     6
+105.10     6
+144.72     6
+143.16     6
+277.50     6
+          ..
+142.24     1
+1124.75    1
+1965.84    1
+534.04     1
+177.41     1
+Name: total_revenue, Length: 39768, dtype: int64
+
+In [33]: max(df['order_id'])
+Out[33]: 50000
+
+In [34]: min(df['order_id'])
+Out[34]: 1
+
+In [35]: max(df['order_date'])
+Out[35]: '2023-12-31'
+
+In [36]: min(df['order_date'])
+Out[36]: '2022-01-01'
+
+In [37]: max(df['product_id'])
+Out[37]: 4999
+
+In [38]: min(df['product_id'])
+Out[38]: 1000
+
+In [39]: max(df['price'])
+Out[39]: 499.99
+
+In [40]: min(df['price'])
+Out[40]: 5.01
+
+In [41]: max(df['discount_percent'])
+Out[41]: 30
+
+In [42]: min(df['discount_percent'])
+Out[42]: 0
+
+In [43]: max(df['quantity_sold'])
+Out[43]: 5
+
+In [44]: min(df['quantity_sold'])
+Out[44]: 1
+
+In [45]: max(df['rating'])
+Out[45]: 5.0
+
+In [46]: min(df['rating'])
+Out[46]: 1.0
+
+In [47]: max(df['review_count'])
+Out[47]: 499
+
+In [48]: min(df['review_count'])
+Out[48]: 0
+
+In [49]: max(df['discounted_price'])
+Out[49]: 499.91
+
+In [50]: min(df['discounted_price'])
+Out[50]: 3.53
+
+In [51]: max(df['total_revenue'])
+Out[51]: 2499.55
+
+In [52]: min(df['total_revenue'])
+Out[52]: 3.84
+
+In [53]: from statistics import mode
+
+In [54]: from statistics import correlation
+
+In [55]: mode(df['product_category'])
+Out[55]: 'Beauty'
+
+In [56]: mode(df['discount_percent'])
+Out[56]: 5
+
+In [57]: mode(df['quantity_sold'])
+Out[57]: 1
+
+In [58]: mode(df['customer_region'])
+Out[58]: 'Asia'
+
+In [59]: mode(df['payment_method'])
+Out[59]: 'Wallet'
+
+In [60]: mode(df['rating'])
+Out[60]: 1.9
+
+In [61]: correlation(df['price'],df['discount_percent'])
+Out[61]: -0.0046544579774240435
+
+In [62]: correlation(df['price'],df['quantity_sold'])
+Out[62]: 0.004405451836246819
+
+In [63]: correlation(df['price'],df['rating'])
+Out[63]: 0.0063857408486083424
+
+In [64]: correlation(df['price'],df['review_count'])
+Out[64]: 0.0012815797628373013
+
+In [65]: correlation(df['price'],df['discounted_price'])
+Out[65]: 0.9747166195449208
+
+In [66]: correlation(df['price'],df['total_revenue'])
+Out[66]: 0.7110944482240428
+
+In [67]: correlation(df['discount_percent'],df['quantity_sold'])
+Out[67]: 0.0013989282759390095
+
+In [68]: correlation(df['discount_percent'],df['rating'])
+Out[68]: 0.0037146645060126544
+
+In [69]: correlation(df['discount_percent'],df['review_count'])
+Out[69]: 0.005192762143364695
+
+In [70]: correlation(df['discount_percent'],df['discounted_price'])
+Out[70]: -0.19871272586883337
+
+In [71]: correlation(df['discount_percent'],df['total_revenue'])
+Out[71]: -0.14439191154418732
+
+In [72]: correlation(df['quantity_sold'],df['rating'])
+Out[72]: -0.002879381341155372
+
+In [73]: correlation(df['quantity_sold'],df['review_count'])
+Out[73]: 0.0007170365507833743
+
+In [74]: correlation(df['quantity_sold'],df['discounted_price'])
+Out[74]: 0.00445671820651317
+
+In [75]: correlation(df['quantity_sold'],df['total_revenue'])
+Out[75]: 0.5944041572500667
+
+In [76]: correlation(df['rating'],df['review_count'])
+Out[76]: -0.0028950965813866053
+
+In [77]: correlation(df['rating'],df['discounted_price'])
+Out[77]: 0.006366100346756313
+
+In [78]: correlation(df['rating'],df['total_revenue'])
+Out[78]: 0.0018039838958108102
+
+In [79]: correlation(df['review_count'],df['discounted_price'])
+Out[79]: 0.0008290954468392337
+
+In [80]: correlation(df['review_count'],df['total_revenue'])
+Out[80]: 0.002208200406302777
+
+In [81]: correlation(df['discounted_price'],df['total_revenue'])
+Out[81]: 0.7296936971972666
+
+In [82]: m.scatter(df['price'],df['discount_percent'])
+Out[82]: <matplotlib.collections.PathCollection at 0x24b2b8ff2e0>
+
+In [83]: m.show()
+
+In [84]: m.scatter(df['price'],df['quantity_sold'])
+Out[84]: <matplotlib.collections.PathCollection at 0x24b2b12cd00>
+
+In [85]: m.show()
+
+In [86]: m.scatter(df['price'],df['rating'])
+Out[86]: <matplotlib.collections.PathCollection at 0x24b2c025c00>
+
+In [87]: m.show()
+
+In [88]: m.scatter(df['price'],df['review_count'])
+Out[88]: <matplotlib.collections.PathCollection at 0x24b2c0964d0>
+
+In [89]: m.show()
+
+In [90]: m.scatter(df['price'],df['discounted_price'])
+Out[90]: <matplotlib.collections.PathCollection at 0x24b2cf52cb0>
+
+In [91]: m.show()
+
+In [92]: m.scatter(df['price'],df['total_revenue'])
+Out[92]: <matplotlib.collections.PathCollection at 0x24b2e231420>
+
+In [93]: m.show()
+
+In [94]: m.scatter(df['discount_percent'],df['quantity_sold'])
+Out[94]: <matplotlib.collections.PathCollection at 0x24b2e2d9330>
+
+In [95]: m.show()
+
+In [96]: m.scatter(df['discount_percent'],df['rating'])
+Out[96]: <matplotlib.collections.PathCollection at 0x24b2e32f610>
+
+In [97]: m.show()
+
+In [98]: m.scatter(df['discount_percent'],df['review_count'])
+Out[98]: <matplotlib.collections.PathCollection at 0x24b2e519bd0>
+
+In [99]: m.show()
+
+In [100]: m.scatter(df['discount_percent'],df['discounted_price'])
+Out[100]: <matplotlib.collections.PathCollection at 0x24b317f8fa0>
+
+In [101]: m.show()
+
+In [102]: m.scatter(df['discount_percent'],df['total_revenue'])
+Out[102]: <matplotlib.collections.PathCollection at 0x24b3186dcf0>
+
+In [103]: m.show()
+
+In [104]: m.scatter(df['quantity_sold'],df['rating'])
+Out[104]: <matplotlib.collections.PathCollection at 0x24b2e2502e0>
+
+In [105]: m.show()
+
+In [106]: m.scatter(df['quantity_sold'],df['review_count'])
+Out[106]: <matplotlib.collections.PathCollection at 0x24b3189be80>
+
+In [107]: m.show()
+
+In [108]: m.scatter(df['quantity_sold'],df['discounted_price'])
+Out[108]: <matplotlib.collections.PathCollection at 0x24b32d45480>
+
+In [109]: m.show()
+
+In [110]: m.scatter(df['quantity_sold'],df['total_revenue'])
+Out[110]: <matplotlib.collections.PathCollection at 0x24b32f05d20>
+
+In [111]: m.show()
+
+In [112]: m.scatter(df['rating'],df['review_count'])
+Out[112]: <matplotlib.collections.PathCollection at 0x24b343431c0>
+
+In [113]: m.show()
+
+In [114]: m.scatter(df['rating'],df['discounted_price'])
+Out[114]: <matplotlib.collections.PathCollection at 0x24b343cb880>
+
+In [115]: m.show()
+
+In [116]: m.scatter(df['rating'],df['total_revenue'])
+Out[116]: <matplotlib.collections.PathCollection at 0x24b345a7d00>
+
+In [117]: m.show()
+
+In [118]: m.scatter(df['review_count'],df['discounted_price'])
+Out[118]: <matplotlib.collections.PathCollection at 0x24b34620130>
+
+In [119]: m.show()
+
+In [120]: m.scatter(df['review_count'],df['total_revenue'])
+Out[120]: <matplotlib.collections.PathCollection at 0x24b2c096d70>
+
+In [121]: m.show()
+
+In [122]: m.scatter(df['discounted_price'],df['total_revenue'])
+Out[122]: <matplotlib.collections.PathCollection at 0x24b34417790>
+
+In [123]: m.show()
+
+In [124]: m.hist(df['product_category'])
+Out[124]:
+(array([8327.,    0., 8365.,    0., 8265.,    0., 8465.,    0., 8320.,
+        8258.]),
+ array([0. , 0.5, 1. , 1.5, 2. , 2.5, 3. , 3.5, 4. , 4.5, 5. ]),
+ <BarContainer object of 10 artists>)
+
+In [125]: m.show()
+
+In [126]: m.hist(df['price'])
+Out[126]:
+(array([5067., 5011., 4875., 4989., 5011., 5059., 4987., 4901., 5154.,
+        4946.]),
+ array([  5.01 ,  54.508, 104.006, 153.504, 203.002, 252.5  , 301.998,
+        351.496, 400.994, 450.492, 499.99 ]),
+ <BarContainer object of 10 artists>)
+
+In [127]: m.show()
+
+In [128]: m.hist(df['discount_percent'])
+Out[128]:
+(array([8216., 8495.,    0., 8301.,    0., 8310., 8344.,    0.,    0.,
+        8334.]),
+ array([ 0.,  3.,  6.,  9., 12., 15., 18., 21., 24., 27., 30.]),
+ <BarContainer object of 10 artists>)
+
+In [129]: m.show()
+
+In [130]: m.hist(df['quantity_sold'])
+Out[130]:
+(array([10060.,     0.,  9914.,     0.,     0., 10026.,     0.,  9996.,
+            0., 10004.]),
+ array([1. , 1.4, 1.8, 2.2, 2.6, 3. , 3.4, 3.8, 4.2, 4.6, 5. ]),
+ <BarContainer object of 10 artists>)
+
+In [131]: m.show()
+
+In [132]: m.hist(df['customer_region'])
+Out[132]:
+(array([12517.,     0.,     0., 12526.,     0.,     0., 12452.,     0.,
+            0., 12505.]),
+ array([0. , 0.3, 0.6, 0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 2.7, 3. ]),
+ <BarContainer object of 10 artists>)
+
+In [133]: m.show()
+
+In [134]: m.hist(df['payment_method'])
+Out[134]:
+(array([10078.,     0.,  9908.,     0.,     0., 10106.,     0.,  9927.,
+            0.,  9981.]),
+ array([0. , 0.4, 0.8, 1.2, 1.6, 2. , 2.4, 2.8, 3.2, 3.6, 4. ]),
+ <BarContainer object of 10 artists>)
+
+In [135]: m.show()
+
+In [136]: m.hist(df['rating'])
+Out[136]:
+(array([4310., 5092., 5096., 4980., 5012., 6090., 5070., 3767., 5058.,
+        5525.]),
+ array([1. , 1.4, 1.8, 2.2, 2.6, 3. , 3.4, 3.8, 4.2, 4.6, 5. ]),
+ <BarContainer object of 10 artists>)
+
+In [137]: m.show()
+
+In [138]: m.hist(df['review_count'])
+Out[138]:
+(array([5043., 4935., 5022., 5056., 4924., 5051., 4948., 5087., 4976.,
+        4958.]),
+ array([  0. ,  49.9,  99.8, 149.7, 199.6, 249.5, 299.4, 349.3, 399.2,
+        449.1, 499. ]),
+ <BarContainer object of 10 artists>)
+
+In [139]: m.show()
+
+In [140]: m.hist(df['discounted_price'])
+Out[140]:
+(array([5808., 5923., 5723., 5935., 5860., 5794., 5802., 4705., 3206.,
+        1244.]),
+ array([  3.53 ,  53.168, 102.806, 152.444, 202.082, 251.72 , 301.358,
+        350.996, 400.634, 450.272, 499.91 ]),
+ <BarContainer object of 10 artists>)
+
+In [141]: m.show()
+
+In [142]: m.hist(df['total_revenue'])
+Out[142]:
+(array([13205., 11724.,  7400.,  5856.,  4270.,  3106.,  2116.,  1381.,
+          686.,   256.]),
+ array([   3.84 ,  253.411,  502.982,  752.553, 1002.124, 1251.695,
+        1501.266, 1750.837, 2000.408, 2249.979, 2499.55 ]),
+ <BarContainer object of 10 artists>)
+
+In [143]: m.show()
+
+In [144]: m.boxplot(df['price'])
+Out[144]:
+{'whiskers': [<matplotlib.lines.Line2D at 0x24b37b9f400>,
+  <matplotlib.lines.Line2D at 0x24b37b9f6a0>],
+ 'caps': [<matplotlib.lines.Line2D at 0x24b37b9f940>,
+  <matplotlib.lines.Line2D at 0x24b37b9fbe0>],
+ 'boxes': [<matplotlib.lines.Line2D at 0x24b37b9f160>],
+ 'medians': [<matplotlib.lines.Line2D at 0x24b37b9fe80>],
+ 'fliers': [<matplotlib.lines.Line2D at 0x24b37bdc160>],
+ 'means': []}
+
+In [145]: m.show()
+
+In [146]: m.boxplot(df['discount_percent'])
+Out[146]:
+{'whiskers': [<matplotlib.lines.Line2D at 0x24b37c481f0>,
+  <matplotlib.lines.Line2D at 0x24b37c48490>],
+ 'caps': [<matplotlib.lines.Line2D at 0x24b37c48730>,
+  <matplotlib.lines.Line2D at 0x24b37c488b0>],
+ 'boxes': [<matplotlib.lines.Line2D at 0x24b37c1ff10>],
+ 'medians': [<matplotlib.lines.Line2D at 0x24b37c48b50>],
+ 'fliers': [<matplotlib.lines.Line2D at 0x24b37c48df0>],
+ 'means': []}
+
+In [147]: m.show()
+
+In [148]: m.boxplot(df['quantity_sold'])
+Out[148]:
+{'whiskers': [<matplotlib.lines.Line2D at 0x24b38425c00>,
+  <matplotlib.lines.Line2D at 0x24b38425ea0>],
+ 'caps': [<matplotlib.lines.Line2D at 0x24b38426140>,
+  <matplotlib.lines.Line2D at 0x24b384263e0>],
+ 'boxes': [<matplotlib.lines.Line2D at 0x24b38425960>],
+ 'medians': [<matplotlib.lines.Line2D at 0x24b38426680>],
+ 'fliers': [<matplotlib.lines.Line2D at 0x24b38426920>],
+ 'means': []}
+
+In [149]: m.show()
+
+In [150]: m.boxplot(df['rating'])
+Out[150]:
+{'whiskers': [<matplotlib.lines.Line2D at 0x24b3849f340>,
+  <matplotlib.lines.Line2D at 0x24b3849f4c0>],
+ 'caps': [<matplotlib.lines.Line2D at 0x24b3849f760>,
+  <matplotlib.lines.Line2D at 0x24b3849fa00>],
+ 'boxes': [<matplotlib.lines.Line2D at 0x24b3849f0a0>],
+ 'medians': [<matplotlib.lines.Line2D at 0x24b3849fca0>],
+ 'fliers': [<matplotlib.lines.Line2D at 0x24b3849ff40>],
+ 'means': []}
+
+In [151]: m.show()
+
+In [152]: m.boxplot(df['review_count'])
+Out[152]:
+{'whiskers': [<matplotlib.lines.Line2D at 0x24b398c1720>,
+  <matplotlib.lines.Line2D at 0x24b398c19c0>],
+ 'caps': [<matplotlib.lines.Line2D at 0x24b398c1c60>,
+  <matplotlib.lines.Line2D at 0x24b398c1f00>],
+ 'boxes': [<matplotlib.lines.Line2D at 0x24b398c15a0>],
+ 'medians': [<matplotlib.lines.Line2D at 0x24b398c21a0>],
+ 'fliers': [<matplotlib.lines.Line2D at 0x24b398c2440>],
+ 'means': []}
+
+In [153]: m.show()
+
+In [154]: m.boxplot(df['discounted_price'])
+Out[154]:
+{'whiskers': [<matplotlib.lines.Line2D at 0x24b399398a0>,
+  <matplotlib.lines.Line2D at 0x24b3993af50>],
+ 'caps': [<matplotlib.lines.Line2D at 0x24b3993b1f0>,
+  <matplotlib.lines.Line2D at 0x24b3993b490>],
+ 'boxes': [<matplotlib.lines.Line2D at 0x24b3993ab30>],
+ 'medians': [<matplotlib.lines.Line2D at 0x24b3993b730>],
+ 'fliers': [<matplotlib.lines.Line2D at 0x24b3993b9d0>],
+ 'means': []}
+
+In [155]: m.show()
+
+In [156]: m.boxplot(df['total_revenue'])
+Out[156]:
+{'whiskers': [<matplotlib.lines.Line2D at 0x24b39abf490>,
+  <matplotlib.lines.Line2D at 0x24b39abf730>],
+ 'caps': [<matplotlib.lines.Line2D at 0x24b39abdf60>,
+  <matplotlib.lines.Line2D at 0x24b39abfb50>],
+ 'boxes': [<matplotlib.lines.Line2D at 0x24b39abf1f0>],
+ 'medians': [<matplotlib.lines.Line2D at 0x24b39abfdf0>],
+ 'fliers': [<matplotlib.lines.Line2D at 0x24b39b0c0d0>],
+ 'means': []}
+
+In [157]: m.show()
+
+In [158]: n.quantile(df['price'],0.25)
+Out[158]: 127.84
+
+In [159]: n.quantile(df['price'],0.5)
+Out[159]: 252.97
+
+In [160]: n.quantile(df['price'],0.75)
+Out[160]: 376.335
+
+In [161]: n.quantile(df['discount_percent'],0.25)
+Out[161]: 5.0
+
+In [162]: n.quantile(df['discount_percent'],0.5)
+Out[162]: 10.0
+
+In [163]: n.quantile(df['discount_percent'],0.75)
+Out[163]: 20.0
+
+In [164]: n.quantile(df['quantity_sold'],0.25)
+Out[164]: 2.0
+
+In [165]: n.quantile(df['quantity_sold'],0.5)
+Out[165]: 3.0
+
+In [166]: n.quantile(df['quantity_sold'],0.75)
+Out[166]: 4.0
+
+In [167]: n.quantile(df['rating'],0.25)
+Out[167]: 2.0
+
+In [168]: n.quantile(df['rating'],0.5)
+Out[168]: 3.0
+
+In [169]: n.quantile(df['rating'],0.75)
+Out[169]: 4.0
+
+In [170]: n.quantile(df['review_count'],0.25)
+Out[170]: 125.0
+
+In [171]: n.quantile(df['review_count'],0.5)
+Out[171]: 250.0
+
+In [172]: n.quantile(df['review_count'],0.75)
+Out[172]: 374.0
+
+In [173]: n.quantile(df['discounted_price'],0.25)
+Out[173]: 109.68
+
+In [174]: n.quantile(df['discounted_price'],0.5)
+Out[174]: 215.805
+
+In [175]: n.quantile(df['discounted_price'],0.75)
+Out[175]: 322.7025
+
+In [176]: n.quantile(df['total_revenue'],0.25)
+Out[176]: 240.32
+
+In [177]: n.quantile(df['total_revenue'],0.5)
+Out[177]: 505.40999999999997
+
+In [178]: n.quantile(df['total_revenue'],0.75)
+Out[178]: 968.97
+
+In [179]: df['order_id'][df['rating']==5.0]
+Out[179]:
+3            4
+34          35
+67          68
+128        129
+175        176
+         ...
+49618    49619
+49730    49731
+49845    49846
+49852    49853
+49934    49935
+Name: order_id, Length: 619, dtype: int64
+
+In [180]: df['order_id'][df['rating']==5.0].value_counts()
+Out[180]:
+4        1
+34557    1
+34095    1
+34324    1
+34330    1
+        ..
+17083    1
+17089    1
+17117    1
+17187    1
+49935    1
+Name: order_id, Length: 619, dtype: int64
+
+In [181]: df['order_date'][df['rating']==5.0]
+Out[181]:
+3        2022-04-17
+34       2023-05-26
+67       2023-01-23
+128      2023-07-01
+175      2023-01-20
+            ...
+49618    2023-05-29
+49730    2022-09-05
+49845    2022-07-15
+49852    2022-02-08
+49934    2023-04-26
+Name: order_date, Length: 619, dtype: object
+
+In [182]: df['order_date'][df['rating']==5.0].value_counts()
+Out[182]:
+2023-10-04    5
+2023-11-23    5
+2023-05-15    4
+2023-09-29    4
+2022-07-05    4
+             ..
+2023-07-30    1
+2022-10-30    1
+2023-05-08    1
+2022-12-11    1
+2023-04-26    1
+Name: order_date, Length: 418, dtype: int64
+
+In [183]: df['product_category'][df['rating']==5.0]
+Out[183]:
+3                 Books
+34               Sports
+67          Electronics
+128               Books
+175              Sports
+              ...
+49618       Electronics
+49730       Electronics
+49845    Home & Kitchen
+49852       Electronics
+49934       Electronics
+Name: product_category, Length: 619, dtype: object
+
+In [184]: df['product_category'][df['rating']==5.0].value_counts()
+Out[184]:
+Home & Kitchen    114
+Beauty            110
+Electronics       109
+Sports             97
+Fashion            96
+Books              93
+Name: product_category, dtype: int64
+
+In [185]: df['price'][df['rating']==5.0]
+Out[185]:
+3        371.95
+34       165.55
+67        74.39
+128      372.02
+175      435.63
+          ...
+49618    340.68
+49730    253.51
+49845    290.31
+49852     65.95
+49934    356.38
+Name: price, Length: 619, dtype: float64
+
+In [186]: df['price'][df['rating']==5.0].value_counts()
+Out[186]:
+102.66    2
+406.49    2
+132.73    2
+29.71     2
+186.98    1
+         ..
+293.95    1
+110.81    1
+157.38    1
+371.71    1
+356.38    1
+Name: price, Length: 615, dtype: int64
+
+In [187]: df['discount_percent'][df['rating']==5.0]
+Out[187]:
+3        15
+34        5
+67       15
+128      15
+175      15
+         ..
+49618    15
+49730     0
+49845     0
+49852    15
+49934    30
+Name: discount_percent, Length: 619, dtype: int64
+
+In [188]: df['discount_percent'][df['rating']==5.0].value_counts()
+Out[188]:
+15    115
+30    107
+10    102
+5     100
+0      98
+20     97
+Name: discount_percent, dtype: int64
+
+In [189]: df['quantity_sold'][df['rating']==5.0]
+Out[189]:
+3        4
+34       2
+67       3
+128      1
+175      3
+        ..
+49618    1
+49730    2
+49845    2
+49852    2
+49934    5
+Name: quantity_sold, Length: 619, dtype: int64
+
+In [190]: df['quantity_sold'][df['rating']==5.0].value_counts()
+Out[190]:
+5    138
+2    136
+3    118
+1    114
+4    113
+Name: quantity_sold, dtype: int64
+
+In [191]: df['customer_region'][df['rating']==5.0]
+Out[191]:
+3          Middle East
+34       North America
+67         Middle East
+128             Europe
+175             Europe
+             ...
+49618             Asia
+49730      Middle East
+49845      Middle East
+49852           Europe
+49934      Middle East
+Name: customer_region, Length: 619, dtype: object
+
+In [192]: df['customer_region'][df['rating']==5.0].value_counts()
+Out[192]:
+Middle East      176
+Europe           158
+North America    148
+Asia             137
+Name: customer_region, dtype: int64
+
+In [193]: df['payment_method'][df['rating']==5.0]
+Out[193]:
+3                     UPI
+34                 Wallet
+67            Credit Card
+128                Wallet
+175                Wallet
+               ...
+49618                 UPI
+49730    Cash on Delivery
+49845                 UPI
+49852    Cash on Delivery
+49934              Wallet
+Name: payment_method, Length: 619, dtype: object
+
+In [194]: df['payment_method'][df['rating']==5.0].value_counts()
+Out[194]:
+Credit Card         138
+UPI                 132
+Wallet              127
+Cash on Delivery    115
+Debit Card          107
+Name: payment_method, dtype: int64
+
+In [195]: df['review_count'][df['rating']==5.0]
+Out[195]:
+3        212
+34       149
+67       384
+128      354
+175       50
+        ...
+49618    387
+49730     20
+49845    276
+49852    138
+49934    421
+Name: review_count, Length: 619, dtype: int64
+
+In [196]: df['review_count'][df['rating']==5.0].value_counts()
+Out[196]:
+243    5
+212    4
+83     4
+247    4
+455    4
+      ..
+432    1
+40     1
+105    1
+181    1
+138    1
+Name: review_count, Length: 359, dtype: int64
+
+In [197]: df['discounted_price'][df['rating']==5.0]
+Out[197]:
+3        316.16
+34       157.27
+67        63.23
+128      316.22
+175      370.29
+          ...
+49618    289.58
+49730    253.51
+49845    290.31
+49852     56.06
+49934    249.47
+Name: discounted_price, Length: 619, dtype: float64
+
+In [198]: df['discounted_price'][df['rating']==5.0].value_counts()
+Out[198]:
+75.51     2
+134.82    2
+168.67    2
+23.29     2
+316.16    1
+         ..
+253.89    1
+442.27    1
+205.76    1
+77.57     1
+249.47    1
+Name: discounted_price, Length: 615, dtype: int64
+
+In [199]: df['total_revenue'][df['rating']==5.0]
+Out[199]:
+3        1264.64
+34        314.54
+67        189.69
+128       316.22
+175      1110.87
+          ...
+49618     289.58
+49730     507.02
+49845     580.62
+49852     112.12
+49934    1247.35
+Name: total_revenue, Length: 619, dtype: float64
+
+In [200]: df['total_revenue'][df['rating']==5.0].value_counts()
+Out[200]:
+434.12     2
+892.92     2
+303.16     2
+68.08      2
+952.53     1
+          ..
+823.04     1
+155.14     1
+503.60     1
+315.95     1
+1247.35    1
+Name: total_revenue, Length: 615, dtype: int64
+
+In [201]: max(df['order_id'][df['rating']==5.0])
+Out[201]: 49935
+
+In [202]: min(df['order_id'][df['rating']==5.0])
+Out[202]: 4
+
+In [203]: max(df['order_date'][df['rating']==5.0])
+Out[203]: '2023-12-31'
+
+In [204]: min(df['order_date'][df['rating']==5.0])
+Out[204]: '2022-01-03'
+
+In [205]: max(df['price'][df['rating']==5.0])
+Out[205]: 499.93
+
+In [206]: min(df['price'][df['rating']==5.0])
+Out[206]: 7.93
+
+In [207]: max(df['discount_percent'][df['rating']==5.0])
+Out[207]: 30
+
+In [208]: min(df['discount_percent'][df['rating']==5.0])
+Out[208]: 0
+
+In [209]: max(df['quantity_sold'][df['rating']==5.0])
+Out[209]: 5
+
+In [210]: min(df['quantity_sold'][df['rating']==5.0])
+Out[210]: 1
+
+In [211]: max(df['review_count'][df['rating']==5.0])
+Out[211]: 499
+
+In [212]: min(df['review_count'][df['rating']==5.0])
+Out[212]: 0
+
+In [213]: max(df['discounted_price'][df['rating']==5.0])
+Out[213]: 499.88
+
+In [214]: min(df['discounted_price'][df['rating']==5.0])
+Out[214]: 6.9
+
+In [215]: max(df['total_revenue'][df['rating']==5.0])
+Out[215]: 2388.7
+
+In [216]: min(df['total_revenue'][df['rating']==5.0])
+Out[216]: 16.4
+
+In [217]: mode(df['product_category'][df['rating']==5.0])
+Out[217]: 'Home & Kitchen'
+
+In [218]: mode(df['discount_percent'][df['rating']==5.0])
+Out[218]: 15
+
+In [219]: mode(df['quantity_sold'][df['rating']==5.0])
+Out[219]: 5
+
+In [220]: mode(df['customer_region'][df['rating']==5.0])
+Out[220]: 'Middle East'
+
+In [221]: mode(df['payment_method'][df['rating']==5.0])
+Out[221]: 'Credit Card'
+
+In [222]: correlation(df['price'][df['rating']==5.0],df['discount_percent'][df['rating']==5.0])
+Out[222]: -0.04538799961014177
+
+In [223]: correlation(df['price'][df['rating']==5.0],df['quantity_sold'][df['rating']==5.0])
+Out[223]: -0.02606011219271806
+
+In [224]: correlation(df['price'][df['rating']==5.0],df['review_count'][df['rating']==5.0])
+Out[224]: -0.05848831075165211
+
+In [225]: correlation(df['price'][df['rating']==5.0],df['discounted_price'][df['rating']==5.0])
+Out[225]: 0.9749566411496341
+
+In [226]: correlation(df['price'][df['rating']==5.0],df['total_revenue'][df['rating']==5.0])
+Out[226]: 0.7198252040905331
+
+In [227]: correlation(df['discount_percent'][df['rating']==5.0],df['quantity_sold'][df['rating']==5.0])
+Out[227]: 0.07394403998070116
+
+In [228]: correlation(df['discount_percent'][df['rating']==5.0],df['review_count'][df['rating']==5.0])
+Out[228]: 0.018317700841352386
+
+In [229]: correlation(df['discount_percent'][df['rating']==5.0],df['discounted_price'][df['rating']==5.0])
+Out[229]: -0.23839038358300016
+
+In [230]: correlation(df['discount_percent'][df['rating']==5.0],df['total_revenue'][df['rating']==5.0])
+Out[230]: -0.13933717251487066
+
+In [231]: correlation(df['quantity_sold'][df['rating']==5.0],df['review_count'][df['rating']==5.0])
+Out[231]: -0.013682316289030143
+
+In [232]: correlation(df['quantity_sold'][df['rating']==5.0],df['discounted_price'][df['rating']==5.0])
+Out[232]: -0.03944794526386145
+
+In [233]: correlation(df['quantity_sold'][df['rating']==5.0],df['total_revenue'][df['rating']==5.0])
+Out[233]: 0.5623003386157127
+
+In [234]: correlation(df['review_count'][df['rating']==5.0],df['discounted_price'][df['rating']==5.0])
+Out[234]: -0.060458995026798114
+
+In [235]: correlation(df['review_count'][df['rating']==5.0],df['total_revenue'][df['rating']==5.0])
+Out[235]: -0.0584721800562616
+
+In [236]: correlation(df['discounted_price'][df['rating']==5.0],df['total_revenue'][df['rating']==5.0])
+Out[236]: 0.7304858809144722
+
+In [237]: m.scatter(df['price'][df['rating']==5.0],df['discount_percent'][df['rating']==5.0])
+Out[237]: <matplotlib.collections.PathCollection at 0x24b39b24a60>
+
+In [238]: m.show()
+
+In [239]: m.scatter(df['price'][df['rating']==5.0],df['quantity_sold'][df['rating']==5.0])
+Out[239]: <matplotlib.collections.PathCollection at 0x24b39a7c730>
+
+In [240]: m.show()
+
+In [241]: m.scatter(df['price'][df['rating']==5.0],df['review_count'][df['rating']==5.0])
+Out[241]: <matplotlib.collections.PathCollection at 0x24b3a0e3fd0>
+
+In [242]: m.show()
+
+In [243]: m.scatter(df['price'][df['rating']==5.0],df['discounted_price'][df['rating']==5.0])
+Out[243]: <matplotlib.collections.PathCollection at 0x24b3a180c70>
+
+In [244]: m.show()
+
+In [245]: m.scatter(df['price'][df['rating']==5.0],df['total_revenue'][df['rating']==5.0])
+Out[245]: <matplotlib.collections.PathCollection at 0x24b39fa3d30>
+
+In [246]: m.show()
+
+In [247]: m.scatter(df['discount_percent'][df['rating']==5.0],df['quantity_sold'][df['rating']==5.0])
+Out[247]: <matplotlib.collections.PathCollection at 0x24b3a04b370>
+
+In [248]: m.show()
+
+In [249]: m.scatter(df['discount_percent'][df['rating']==5.0],df['review_count'][df['rating']==5.0])
+Out[249]: <matplotlib.collections.PathCollection at 0x24b3b7d1d80>
+
+In [250]: m.show()
+
+In [251]: m.scatter(df['discount_percent'][df['rating']==5.0],df['discounted_price'][df['rating']==5.0])
+Out[251]: <matplotlib.collections.PathCollection at 0x24b37d98280>
+
+In [252]: m.show()
+
+In [253]: m.scatter(df['discount_percent'][df['rating']==5.0],df['total_revenue'][df['rating']==5.0])
+Out[253]: <matplotlib.collections.PathCollection at 0x24b39921540>
+
+In [254]: m.show()
+
+In [255]: m.scatter(df['quantity_sold'][df['rating']==5.0],df['review_count'][df['rating']==5.0])
+Out[255]: <matplotlib.collections.PathCollection at 0x24b3bc97550>
+
+In [256]: m.show()
+
+In [257]: m.scatter(df['quantity_sold'][df['rating']==5.0],df['discounted_price'][df['rating']==5.0])
+Out[257]: <matplotlib.collections.PathCollection at 0x24b3bd06d10>
+
+In [258]: m.show()
+
+In [259]: m.scatter(df['quantity_sold'][df['rating']==5.0],df['total_revenue'][df['rating']==5.0])
+Out[259]: <matplotlib.collections.PathCollection at 0x24b3cfcf220>
+
+In [260]: m.show()
+
+In [261]: m.scatter(df['review_count'][df['rating']==5.0],df['discounted_price'][df['rating']==5.0])
+Out[261]: <matplotlib.collections.PathCollection at 0x24b3d1c7df0>
+
+In [262]: m.show()
+
+In [263]: m.scatter(df['review_count'][df['rating']==5.0],df['total_revenue'][df['rating']==5.0])
+Out[263]: <matplotlib.collections.PathCollection at 0x24b3d241d20>
+
+In [264]: m.show()
+
+In [265]: m.scatter(df['discounted_price'][df['rating']==5.0],df['total_revenue'][df['rating']==5.0])
+Out[265]: <matplotlib.collections.PathCollection at 0x24b3d537df0>
+
+In [266]: m.show()
+
+In [267]: m.hist(df['price'][df['rating']==5.0])
+Out[267]:
+(array([62., 66., 62., 76., 65., 59., 59., 60., 57., 53.]),
+ array([  7.93,  57.13, 106.33, 155.53, 204.73, 253.93, 303.13, 352.33,
+        401.53, 450.73, 499.93]),
+ <BarContainer object of 10 artists>)
+
+In [268]: m.show()
+
+In [269]: m.hist(df['discount_percent'][df['rating']==5.0])
+Out[269]:
+(array([ 98., 100.,   0., 102.,   0., 115.,  97.,   0.,   0., 107.]),
+ array([ 0.,  3.,  6.,  9., 12., 15., 18., 21., 24., 27., 30.]),
+ <BarContainer object of 10 artists>)
+
+In [270]: m.show()
+
+In [271]: m.hist(df['quantity_sold'][df['rating']==5.0])
+Out[271]:
+(array([114.,   0., 136.,   0.,   0., 118.,   0., 113.,   0., 138.]),
+ array([1. , 1.4, 1.8, 2.2, 2.6, 3. , 3.4, 3.8, 4.2, 4.6, 5. ]),
+ <BarContainer object of 10 artists>)
+
+In [272]: m.show()
+
+In [273]: m.hist(df['review_count'][df['rating']==5.0])
+Out[273]:
+(array([69., 59., 64., 58., 64., 70., 65., 50., 71., 49.]),
+ array([  0. ,  49.9,  99.8, 149.7, 199.6, 249.5, 299.4, 349.3, 399.2,
+        449.1, 499. ]),
+ <BarContainer object of 10 artists>)
+
+In [274]: m.show()
+
+In [275]: m.hist(df['discounted_price'][df['rating']==5.0])
+Out[275]:
+(array([69., 81., 84., 70., 74., 69., 77., 47., 34., 14.]),
+ array([  6.9  ,  56.198, 105.496, 154.794, 204.092, 253.39 , 302.688,
+        351.986, 401.284, 450.582, 499.88 ]),
+ <BarContainer object of 10 artists>)
+
+In [276]: m.show()
+
+In [277]: m.hist(df['total_revenue'][df['rating']==5.0])
+Out[277]:
+(array([157., 160.,  91.,  67.,  50.,  37.,  22.,  18.,  11.,   6.]),
+ array([  16.4 ,  253.63,  490.86,  728.09,  965.32, 1202.55, 1439.78,
+        1677.01, 1914.24, 2151.47, 2388.7 ]),
+ <BarContainer object of 10 artists>)
+
+In [278]: m.show()
+
+In [279]: m.boxplot(df['price'][df['rating']==5.0])
+Out[279]:
+{'whiskers': [<matplotlib.lines.Line2D at 0x24b3f14f250>,
+  <matplotlib.lines.Line2D at 0x24b3f14f4f0>],
+ 'caps': [<matplotlib.lines.Line2D at 0x24b3f14f790>,
+  <matplotlib.lines.Line2D at 0x24b3f14fa30>],
+ 'boxes': [<matplotlib.lines.Line2D at 0x24b3f14efb0>],
+ 'medians': [<matplotlib.lines.Line2D at 0x24b3f14fcd0>],
+ 'fliers': [<matplotlib.lines.Line2D at 0x24b3f14ff70>],
+ 'means': []}
+
+In [280]: m.show()
+
+In [281]: m.boxplot(df['discount_percent'][df['rating']==5.0])
+Out[281]:
+{'whiskers': [<matplotlib.lines.Line2D at 0x24b3f1bfca0>,
+  <matplotlib.lines.Line2D at 0x24b3f1bff40>],
+ 'caps': [<matplotlib.lines.Line2D at 0x24b4042c220>,
+  <matplotlib.lines.Line2D at 0x24b4042c4c0>],
+ 'boxes': [<matplotlib.lines.Line2D at 0x24b3f1bfb20>],
+ 'medians': [<matplotlib.lines.Line2D at 0x24b4042c760>],
+ 'fliers': [<matplotlib.lines.Line2D at 0x24b4042ca00>],
+ 'means': []}
+
+In [282]: m.show()
+
+In [283]: m.boxplot(df['quantity_sold'][df['rating']==5.0])
+Out[283]:
+{'whiskers': [<matplotlib.lines.Line2D at 0x24b404a51e0>,
+  <matplotlib.lines.Line2D at 0x24b404a5480>],
+ 'caps': [<matplotlib.lines.Line2D at 0x24b404a5720>,
+  <matplotlib.lines.Line2D at 0x24b404a59c0>],
+ 'boxes': [<matplotlib.lines.Line2D at 0x24b404a4f40>],
+ 'medians': [<matplotlib.lines.Line2D at 0x24b404a5c60>],
+ 'fliers': [<matplotlib.lines.Line2D at 0x24b404a5f00>],
+ 'means': []}
+
+In [284]: m.show()
+
+In [285]: m.boxplot(df['review_count'][df['rating']==5.0])
+Out[285]:
+{'whiskers': [<matplotlib.lines.Line2D at 0x24b3f30fdf0>,
+  <matplotlib.lines.Line2D at 0x24b3f3380d0>],
+ 'caps': [<matplotlib.lines.Line2D at 0x24b3f338370>,
+  <matplotlib.lines.Line2D at 0x24b3f3384f0>],
+ 'boxes': [<matplotlib.lines.Line2D at 0x24b3f30fb50>],
+ 'medians': [<matplotlib.lines.Line2D at 0x24b3f338790>],
+ 'fliers': [<matplotlib.lines.Line2D at 0x24b3f338a30>],
+ 'means': []}
+
+In [286]: m.show()
+
+In [287]: m.boxplot(df['discounted_price'][df['rating']==5.0])
+Out[287]:
+{'whiskers': [<matplotlib.lines.Line2D at 0x24b3f39d660>,
+  <matplotlib.lines.Line2D at 0x24b3f39d900>],
+ 'caps': [<matplotlib.lines.Line2D at 0x24b3f39dba0>,
+  <matplotlib.lines.Line2D at 0x24b3f39dd20>],
+ 'boxes': [<matplotlib.lines.Line2D at 0x24b3f39d3c0>],
+ 'medians': [<matplotlib.lines.Line2D at 0x24b3f39dfc0>],
+ 'fliers': [<matplotlib.lines.Line2D at 0x24b3f39e260>],
+ 'means': []}
+
+In [288]: m.show()
+
+In [289]: m.boxplot(df['total_revenue'][df['rating']==5.0])
+Out[289]:
+{'whiskers': [<matplotlib.lines.Line2D at 0x24b40b4ab60>,
+  <matplotlib.lines.Line2D at 0x24b40b4ae00>],
+ 'caps': [<matplotlib.lines.Line2D at 0x24b40b4b0a0>,
+  <matplotlib.lines.Line2D at 0x24b40b4b220>],
+ 'boxes': [<matplotlib.lines.Line2D at 0x24b40b4a8c0>],
+ 'medians': [<matplotlib.lines.Line2D at 0x24b40b4b4c0>],
+ 'fliers': [<matplotlib.lines.Line2D at 0x24b40b4b760>],
+ 'means': []}
+
+In [290]: m.show()
+
+In [291]: n.quantile(df['price'][df['rating']==5.0],0.25)
+Out[291]: 126.795
+
+In [292]: n.quantile(df['price'][df['rating']==5.0],0.5)
+Out[292]: 240.96
+
+In [293]: n.quantile(df['price'][df['rating']==5.0],0.75)
+Out[293]: 365.44
+
+In [294]: n.quantile(df['discount_percent'][df['rating']==5.0],0.25)
+Out[294]: 5.0
+
+In [295]: n.quantile(df['discount_percent'][df['rating']==5.0],0.5)
+Out[295]: 15.0
+
+In [296]: n.quantile(df['discount_percent'][df['rating']==5.0],0.75)
+Out[296]: 20.0
+
+In [297]: n.quantile(df['quantity_sold'][df['rating']==5.0],0.25)
+Out[297]: 2.0
+
+In [298]: n.quantile(df['quantity_sold'][df['rating']==5.0],0.5)
+Out[298]: 3.0
+
+In [299]: n.quantile(df['quantity_sold'][df['rating']==5.0],0.75)
+Out[299]: 4.0
+
+In [300]: n.quantile(df['review_count'][df['rating']==5.0],0.25)
+Out[300]: 124.0
+
+In [301]: n.quantile(df['review_count'][df['rating']==5.0],0.5)
+Out[301]: 247.0
+
+In [302]: n.quantile(df['review_count'][df['rating']==5.0],0.75)
+Out[302]: 359.0
+
+In [303]: n.quantile(df['discounted_price'][df['rating']==5.0],0.25)
+Out[303]: 109.34
+
+In [304]: n.quantile(df['discounted_price'][df['rating']==5.0],0.5)
+Out[304]: 207.17
+
+In [305]: n.quantile(df['discounted_price'][df['rating']==5.0],0.75)
+Out[305]: 314.44
+
+In [306]: n.quantile(df['total_revenue'][df['rating']==5.0],0.25)
+Out[306]: 249.61
+
+In [307]: n.quantile(df['total_revenue'][df['rating']==5.0],0.5)
+Out[307]: 480.2
+
+In [308]: n.quantile(df['total_revenue'][df['rating']==5.0],0.75)
+Out[308]: 916.02
+
+In [309]: from sklearn.model_selection import train_test_split
+
+In [310]: from sklearn.linear_model import LinearRegression
+
+In [311]: x1=df.drop('order_id',axis=1)
+
+In [312]: x2=x1.drop('order_date',axis=1)
+
+In [313]: x3=x2.drop('product_id',axis=1)
+
+In [314]: x4=x3.drop('price',axis=1)
+
+In [315]: x5=x4.drop('customer_region',axis=1)
+
+In [316]: x6=x5.drop('payment_method',axis=1)
+
+In [320]: x6
+Out[320]:
+      product_category  discount_percent  quantity_sold  rating  review_count  discounted_price  total_revenue
+0                Books                10              4     3.5           443            115.88         463.52
+1              Fashion                20              5     3.7           475            242.08        1210.40
+2               Sports                20              2     4.4           183            396.64         793.28
+3                Books                15              4     5.0           212            316.16        1264.64
+4               Beauty                 0              4     4.6           308            201.68         806.72
+...                ...               ...            ...     ...           ...               ...            ...
+49995           Beauty                 0              5     2.4           386             26.99         134.95
+49996           Beauty                10              5     3.1             8            264.81        1324.05
+49997      Electronics                30              4     3.1           104            246.48         985.92
+49998           Beauty                 5              1     1.8           316            292.16         292.16
+49999   Home & Kitchen                30              1     2.1           464            177.41         177.41
+
+[50000 rows x 7 columns]
+
+In [321]: x7=x6.drop('product_category',axis=1)
+
+In [322]: x7
+Out[322]:
+       discount_percent  quantity_sold  rating  review_count  discounted_price  total_revenue
+0                    10              4     3.5           443            115.88         463.52
+1                    20              5     3.7           475            242.08        1210.40
+2                    20              2     4.4           183            396.64         793.28
+3                    15              4     5.0           212            316.16        1264.64
+4                     0              4     4.6           308            201.68         806.72
+...                 ...            ...     ...           ...               ...            ...
+49995                 0              5     2.4           386             26.99         134.95
+49996                10              5     3.1             8            264.81        1324.05
+49997                30              4     3.1           104            246.48         985.92
+49998                 5              1     1.8           316            292.16         292.16
+49999                30              1     2.1           464            177.41         177.41
+
+[50000 rows x 6 columns]
+
+In [323]: x_train,x_test,y_train,y_test=train_test_split(x7,df[['price']],test_size=0.2)
+
+In [324]: model=LinearRegression()
+
+In [325]: model.fit(x_train,y_train)
+Out[325]: LinearRegression()
+
+In [326]: model.predict(x_test)
+Out[326]:
+array([[ 93.53863559],
+       [407.60477394],
+       [145.8897511 ],
+       ...,
+       [290.82545744],
+       [288.92718621],
+       [219.10856639]])
+
+In [327]: model.coef_
+Out[327]:
+array([[ 2.85266009e+00, -6.69273595e-02, -1.74274080e-01,
+        -6.69866571e-04,  1.13911130e+00,  2.74944481e-05]])
+
+In [328]: model.intercept_
+Out[328]: array([-34.0144451])
+
+In [329]: model.score(x_test,y_test)
+Out[329]: 0.9873934677164871
+
+In [330]: a1=model.predict(x_test)
+
+In [331]: n.quantile(a1,0.25)
+Out[331]: 132.58613341454952
+
+In [332]: n.quantile(a1,0.5)
+Out[332]: 253.96222619613283
+
+In [333]: n.quantile(a1,0.75)
+Out[333]: 374.5934201800267
+
+In [334]: m.hist(a1)
+Out[334]:
+(array([ 449., 1037., 1171., 1131., 1182., 1215., 1136., 1189., 1058.,
+         432.]),
+ array([-29.05816644,  27.33956273,  83.7372919 , 140.13502107,
+        196.53275024, 252.93047942, 309.32820859, 365.72593776,
+        422.12366693, 478.5213961 , 534.91912528]),
+ <BarContainer object of 10 artists>)
+
+In [335]: m.show()
+
+In [336]: m.boxplot(a1)
+Out[336]:
+{'whiskers': [<matplotlib.lines.Line2D at 0x24b5073b310>,
+  <matplotlib.lines.Line2D at 0x24b5073b5b0>],
+ 'caps': [<matplotlib.lines.Line2D at 0x24b5073b730>,
+  <matplotlib.lines.Line2D at 0x24b5073b9d0>],
+ 'boxes': [<matplotlib.lines.Line2D at 0x24b5073b070>],
+ 'medians': [<matplotlib.lines.Line2D at 0x24b5073bc70>],
+ 'fliers': [<matplotlib.lines.Line2D at 0x24b5073bf10>],
+ 'means': []}
+
+In [337]: m.show()
+
+In [338]: max(a1)
+Out[338]: array([534.91912528])
+
+In [339]: min(a1)
+Out[339]: array([-29.05816644])
+
+In [340]: x_test.to_csv("G:\\tx_t1.csv",index=False)
+
+In [341]: df1=z.read_csv("G:\\tx_t1.csv")
+
+In [342]: model.predict(df1)
+Out[342]:
+array([[ 93.53863559],
+       [407.60477394],
+       [145.8897511 ],
+       ...,
+       [290.82545744],
+       [288.92718621],
+       [219.10856639]])
+
+In [343]: a2=model.predict(df1)
+
+In [344]: df1['pred_price']=a2
+
+In [345]: df1.to_csv("G:\\tx_t1##.csv",index=False)
